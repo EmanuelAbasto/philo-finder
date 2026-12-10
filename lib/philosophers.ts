@@ -16,6 +16,8 @@ export interface Philosopher {
   summary: string
   image: string
   multimedia: Array<{ title: string; url: string; type: "tiktok" | "video" | "resource" }>
+  dinamicaUrl?: string
+  evaluacionUrl?: string
 }
 
 export const philosophers: Philosopher[] = [
@@ -93,6 +95,9 @@ export const philosophers: Philosopher[] = [
         pdfUrl: "https://example.com/dialogos-platon.pdf",
       },
     ],
+    dinamicaUrl: "https://es.educaplay.com/recursos-educativos/31793899-filosofia_de_s.html",
+    // TODO: reemplazar por enlace público del quiz
+    evaluacionUrl: "https://wayground.com/activity/admin/quiz/6b15fac87b2cf73c026d33c9",
     summary:
       "Filósofo griego considerado padre de la filosofía occidental. Desarrolló el método socrático y enfatizó la búsqueda de la verdad a través del diálogo y la reflexión crítica.",
     image: "https://biblioteca.acropolis.org/wp-content/uploads/2019/07/Socrates.jpg",
@@ -213,6 +218,9 @@ export const philosophers: Philosopher[] = [
         pdfUrl: "https://drive.google.com/file/d/1Crqm5c15GllEPPDKQkCW7DOpAxeXapbj/view",
       },
     ],
+    dinamicaUrl: "https://es.educaplay.com/recursos-educativos/31794345-la_filosofia_de_platon.html",
+    // TODO: reemplazar por enlace público del quiz
+    evaluacionUrl: "https://wayground.com/activity/admin/quiz/6b1613c42c3204e1e91859c5",
     summary:
       "Filósofo griego influyente que desarrolló la teoría de las ideas. Fundó la Academia y enfatizó que la educación es fundamental para liberar a las personas de la ignorancia.",
     image: "https://upload.wikimedia.org/wikipedia/commons/d/da/Plato_Pio-Clemetino_Inv305.jpg",
@@ -363,7 +371,7 @@ export const philosophers: Philosopher[] = [
     curiosities: [
       "Tales fue tan observador que, según la tradición, predijo un eclipse solar en el año 585 a.C., algo que para su época parecía casi magia.",
       "Este suceso fue tan impactante que provocó que dos ejércitos en plena batalla detuvieran la guerra al ver el cielo oscurecerse.",
-      "¡Un solo cálculo de Tales měl lo que nadie esperaba: detener una guerra con la ciencia!",
+      "¡Un solo cálculo de Tales logró lo que nadie esperaba: detener una guerra con la ciencia!",
     ],
     quotes: [
       {
@@ -375,9 +383,11 @@ export const philosophers: Philosopher[] = [
       {
         title: "Tratados de la Naturaleza",
         description: "Obras sobre filosofía natural (fragmentos conservados)",
-        pdfUrl: "https://example.com/tratados-naturaleza.pdf",
       },
     ],
+    dinamicaUrl: "https://es.educaplay.com/recursos-educativos/31792542-tales_de_mileto_y_el_origen_de_la_filosofia.html",
+    // TODO: reemplazar por enlace público del quiz
+    evaluacionUrl: "https://wayground.com/activity/admin/quiz/6b15bba5f269b09fdcfd42dc",
     summary:
       "Filósofo presocrático considerado el primer filósofo de la historia. Propuso que el agua es el principio fundamental del universo y enfatizó la observación racional sobre las explicaciones mitológicas.",
     image:
@@ -543,6 +553,9 @@ export const philosophers: Philosopher[] = [
         pdfUrl: "https://example.com/heraclito-naturaleza.pdf",
       },
     ],
+    dinamicaUrl: "https://es.educaplay.com/recursos-educativos/31792822-filosofia_de.html",
+    // TODO: reemplazar por enlace público del quiz
+    evaluacionUrl: "https://wayground.com/activity/admin/quiz/6b15c430f2af823e716698fb",
     summary:
       "Filósofo presocrático que enfatizó el cambio constante y la unidad de los opuestos. Su Logos representa la razón universal que ordena el cosmos.",
     image: "https://upload.wikimedia.org/wikipedia/commons/2/24/Heraclitus_b_4_compressed.jpg",

@@ -1,15 +1,14 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const geist = Geist({ subsets: ["latin"], display: "swap" })
 
 export const metadata: Metadata = {
-  title: "Filosofía Occidental",
-  description: "Explora el mundo de los grandes filósofos occidentales",
+  title: "Philo-Finder | Buscando tu filosofía",
+  description: "Explora la filosofía occidental, sus pensadores y sus ideas.",
   generator: "v0.app",
   icons: {
     icon: [
@@ -36,8 +35,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
+    <html lang="es">
+      <body className={`${geist.className} font-sans antialiased`}>
         {children}
         <Analytics />
       </body>

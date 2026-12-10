@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import Image from "next/image"
+import { PageHero, SiteFooter, SiteHeader } from "@/components/site-chrome"
 
 function linkify(text: string) {
   if (!text) return text
@@ -63,51 +64,17 @@ export default async function PhilosopherPage({ params }: Props) {
     .slice(0, 3)
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background to-muted">
-      {/* Navigation */}
-      <nav className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="text-2xl font-bold text-primary">
-              Filosofía
-            </Link>
-            <div className="flex items-center gap-6">
-              <Link href="/sobre-nosotros" className="text-foreground hover:text-primary transition-colors">
-                Acerca de Nosotros
-              </Link>
-              <Link href="/linea-temporal" className="text-foreground hover:text-primary transition-colors">
-                Línea del Tiempo
-              </Link>
-              <Link href="/" className="text-foreground hover:text-primary transition-colors">
-                Inicio
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Header Section */}
-      <section className="bg-gradient-to-r from-primary/10 via-accent/5 to-primary/10 border-b border-border py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-wrap gap-2 items-center">
-              <span className="text-sm font-semibold text-accent bg-accent/10 px-3 py-1 rounded-full">
-                {philosopher.nationality}
-              </span>
-              <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                {philosopher.era}
-              </span>
-            </div>
-            <div>
-              <h1 className="text-5xl md:text-6xl font-bold text-primary text-balance mb-2">{philosopher.name}</h1>
-              <p className="text-xl text-muted-foreground">{philosopher.period}</p>
-            </div>
-          </div>
-        </div>
-      </section>
+    <main className="min-h-screen bg-background text-foreground">
+      <SiteHeader activePage="timeline" />
+      <PageHero
+        eyebrow={philosopher.era}
+        title={philosopher.name}
+        description={philosopher.period}
+        badges={[philosopher.nationality, philosopher.schoolOfThought]}
+      />
 
       {/* Main Content */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 md:py-16 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content Column */}
           <div className="lg:col-span-2 space-y-8">
@@ -167,7 +134,7 @@ export default async function PhilosopherPage({ params }: Props) {
             {philosopher.curiosities.length > 0 && (
               <Card className="bg-accent/5 border-accent/30">
                 <CardHeader>
-                  <CardTitle className="text-accent text-2xl">Datos Curiosos</CardTitle>
+                  <CardTitle className="text-primary text-2xl">Datos Curiosos</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-3">
@@ -205,6 +172,47 @@ export default async function PhilosopherPage({ params }: Props) {
                   ))}
                 </CardContent>
               </Card>
+            )}
+
+            {(philosopher.dinamicaUrl || philosopher.evaluacionUrl) && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {philosopher.dinamicaUrl && (
+                  <Card className="bg-card border-border transition-shadow hover:shadow-lg">
+                    <CardHeader>
+                      <CardTitle className="text-primary text-xl">🎮 Dinámicas lúdicas</CardTitle>
+                      <CardDescription>Aprende jugando con actividades interactivas</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <a
+                        href={philosopher.dinamicaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-center font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        Jugar ahora
+                      </a>
+                    </CardContent>
+                  </Card>
+                )}
+                {philosopher.evaluacionUrl && (
+                  <Card className="bg-card border-border transition-shadow hover:shadow-lg">
+                    <CardHeader>
+                      <CardTitle className="text-primary text-xl">📝 Evaluación</CardTitle>
+                      <CardDescription>Pon a prueba lo que aprendiste</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <a
+                        href={philosopher.evaluacionUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-accent px-4 py-2 text-center font-semibold text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        Resolver evaluación
+                      </a>
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
             )}
 
             {/* Key Works */}
@@ -288,21 +296,21 @@ export default async function PhilosopherPage({ params }: Props) {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-1">
+                  <p className="text-xs font-semibold text-accent-foreground uppercase tracking-wider mb-1">
                     Escuela de Pensamiento
                   </p>
                   <p className="text-sm text-muted-foreground">{philosopher.schoolOfThought}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Era</p>
+                  <p className="text-xs font-semibold text-accent-foreground uppercase tracking-wider mb-1">Era</p>
                   <p className="text-sm text-muted-foreground">{philosopher.era}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Nacionalidad</p>
+                  <p className="text-xs font-semibold text-accent-foreground uppercase tracking-wider mb-1">Nacionalidad</p>
                   <p className="text-sm text-muted-foreground">{philosopher.nationality}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Período</p>
+                  <p className="text-xs font-semibold text-accent-foreground uppercase tracking-wider mb-1">Período</p>
                   <p className="text-sm text-muted-foreground">{philosopher.period}</p>
                 </div>
               </CardContent>
@@ -314,30 +322,21 @@ export default async function PhilosopherPage({ params }: Props) {
                 <CardTitle className="text-primary text-lg">Navegación</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                <Link href="/linea-temporal">
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start text-left border-primary/20 bg-transparent text-primary"
-                  >
+                <Button asChild variant="outline" className="w-full justify-start text-left border-primary/20 bg-transparent text-primary">
+                  <Link href="/linea-temporal">
                     ← Volver a Línea del Tiempo
-                  </Button>
-                </Link>
-                <Link href="/sobre-nosotros">
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start text-left border-primary/20 bg-transparent text-primary"
-                  >
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="w-full justify-start text-left border-primary/20 bg-transparent text-primary">
+                  <Link href="/sobre-nosotros">
                     ← Acerca de Nosotros
-                  </Button>
-                </Link>
-                <Link href="/">
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start text-left border-primary/20 bg-transparent text-primary"
-                  >
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="w-full justify-start text-left border-primary/20 bg-transparent text-primary">
+                  <Link href="/">
                     ← Volver al Inicio
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </CardContent>
             </Card>
           </div>
@@ -349,8 +348,12 @@ export default async function PhilosopherPage({ params }: Props) {
             <h2 className="text-3xl font-bold text-primary text-center">Filósofos de la Misma Era</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedPhilosophers.map((relatedPhilosopher) => (
-                <Link key={relatedPhilosopher.id} href={`/filosofos/${relatedPhilosopher.id}`}>
-                  <Card className="h-full bg-card hover:shadow-lg hover:border-accent transition-all duration-300 cursor-pointer border-border hover:scale-105">
+                <Link
+                  key={relatedPhilosopher.id}
+                  href={`/filosofos/${relatedPhilosopher.id}`}
+                  className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  <Card className="h-full transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg">
                     <CardHeader>
                       <CardTitle className="text-primary text-balance">{relatedPhilosopher.name}</CardTitle>
                       <CardDescription>{relatedPhilosopher.period}</CardDescription>
@@ -367,16 +370,7 @@ export default async function PhilosopherPage({ params }: Props) {
       </section>
 
       {/* Footer */}
-      <footer className="bg-primary/10 border-t border-border mt-20 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
-          <p className="text-muted-foreground">
-            Filosofía Occidental - Exploración educativa del pensamiento filosófico
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Recursos creados por estudiantes de la ESFM "Manuel Ascencio Villarroel"
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   )
 }

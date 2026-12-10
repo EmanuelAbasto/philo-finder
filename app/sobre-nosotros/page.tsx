@@ -1,50 +1,21 @@
-"use client"
-
 import Link from "next/link"
 import { aboutUsData } from "@/lib/philosophers"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { PageHero, SiteFooter, SiteHeader } from "@/components/site-chrome"
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background to-muted">
-      {/* Navigation */}
-      <nav className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="text-2xl font-bold text-primary">
-              Filosofía
-            </Link>
-            <div className="flex items-center gap-6">
-              <Link
-                href="/sobre-nosotros"
-                className="text-foreground hover:text-primary transition-colors font-semibold text-primary"
-              >
-                Acerca de Nosotros
-              </Link>
-              <Link href="/linea-temporal" className="text-foreground hover:text-primary transition-colors">
-                Línea del Tiempo
-              </Link>
-              <Link href="/" className="text-foreground hover:text-primary transition-colors">
-                Inicio
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Header Section */}
-      <section className="bg-gradient-to-r from-primary/10 via-accent/5 to-primary/10 border-b border-border py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-primary text-balance mb-4">¿Quiénes Somos?</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-balance">
-            Educadores comprometidos con la filosofía y el pensamiento crítico
-          </p>
-        </div>
-      </section>
+    <main className="min-h-screen bg-background text-foreground">
+      <SiteHeader activePage="about" />
+      <PageHero
+        eyebrow="El proyecto"
+        title="¿Quiénes Somos?"
+        description="Educadores comprometidos con la filosofía y el pensamiento crítico"
+      />
 
       {/* Main Content */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 md:py-16 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
@@ -162,15 +133,15 @@ export default function AboutPage() {
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div>
-                    <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Teléfono</p>
+                    <p className="text-xs font-semibold text-accent-foreground uppercase tracking-wider mb-1">Teléfono</p>
                     <p className="text-sm text-muted-foreground">{aboutUsData.contact.phone}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Correo</p>
+                    <p className="text-xs font-semibold text-accent-foreground uppercase tracking-wider mb-1">Correo</p>
                     <p className="text-sm text-muted-foreground break-all">{aboutUsData.contact.email}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Facebook</p>
+                    <p className="text-xs font-semibold text-accent-foreground uppercase tracking-wider mb-1">Facebook</p>
                     <a
                       href={aboutUsData.contact.facebook}
                       target="_blank"
@@ -191,15 +162,15 @@ export default function AboutPage() {
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div>
-                      <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Teléfono</p>
+                      <p className="text-xs font-semibold text-accent-foreground uppercase tracking-wider mb-1">Teléfono</p>
                       <p className="text-sm text-muted-foreground">{aboutUsData.secondContact.phone}</p>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-1">Correo</p>
+                      <p className="text-xs font-semibold text-accent-foreground uppercase tracking-wider mb-1">Correo</p>
                       <p className="text-sm text-muted-foreground break-all">{aboutUsData.secondContact.email}</p>
                     </div>
                     <div className="space-y-2">
-                      <p className="text-xs font-semibold text-accent uppercase tracking-wider">Redes Sociales</p>
+                      <p className="text-xs font-semibold text-accent-foreground uppercase tracking-wider">Redes Sociales</p>
                       <div className="flex gap-2 flex-wrap">
                         {aboutUsData.secondContact.facebook && (
                           <a
@@ -244,22 +215,16 @@ export default function AboutPage() {
                 <CardTitle className="text-primary text-lg">Navegación</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                <Link href="/linea-temporal">
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start text-left border-primary/20 bg-transparent text-primary"
-                  >
+                <Button asChild variant="outline" className="w-full justify-start text-left border-primary/20 bg-transparent text-primary">
+                  <Link href="/linea-temporal">
                     → Línea del Tiempo
-                  </Button>
-                </Link>
-                <Link href="/">
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start text-left border-primary/20 bg-transparent text-primary"
-                  >
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="w-full justify-start text-left border-primary/20 bg-transparent text-primary">
+                  <Link href="/">
                     → Volver al Inicio
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </CardContent>
             </Card>
           </div>
@@ -267,16 +232,7 @@ export default function AboutPage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-primary/10 border-t border-border mt-20 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
-          <p className="text-muted-foreground">
-            Filosofía Occidental - Exploración educativa del pensamiento filosófico
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Recursos creados por estudiantes de la ESFM "Manuel Ascencio Villarroel"
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   )
 }

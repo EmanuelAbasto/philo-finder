@@ -1,10 +1,8 @@
-"use client"
-
 import Link from "next/link"
 import Image from "next/image"
 import { philosophers } from "@/lib/philosophers"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { PageHero, SiteFooter, SiteHeader } from "@/components/site-chrome"
 
 export default function TimelinePage() {
   const presocraticos = philosophers
@@ -22,8 +20,12 @@ export default function TimelinePage() {
         {/* Grid layout with cards - cleaner than vertical timeline */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {phils.map((philosopher) => (
-            <Link key={philosopher.id} href={`/filosofos/${philosopher.id}`}>
-              <Card className="h-full bg-card hover:shadow-lg hover:border-accent transition-all duration-300 cursor-pointer border-border overflow-hidden flex flex-col">
+            <Link
+              key={philosopher.id}
+              href={`/filosofos/${philosopher.id}`}
+              className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              <Card className="h-full overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg">
                 {/* Image container */}
                 {philosopher.image && (
                   <div className="relative w-full h-56 flex items-center justify-center bg-card/5">
@@ -61,13 +63,9 @@ export default function TimelinePage() {
                     </div>
                   </div>
 
-                  {/* CTA Button */}
-                  <Button
-                    variant="outline"
-                    className="w-full mt-auto text-xs bg-primary/5 hover:bg-primary/10 text-primary border-primary/20"
-                  >
+                  <span className="mt-auto inline-flex min-h-10 w-full items-center justify-center rounded-full border border-primary/20 bg-primary/5 px-4 text-xs font-semibold text-primary transition-colors group-hover:bg-primary/10">
                     Ver Perfil Completo →
-                  </Button>
+                  </span>
                 </CardContent>
               </Card>
             </Link>
@@ -78,60 +76,24 @@ export default function TimelinePage() {
   )
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background to-muted">
-      {/* Navigation */}
-      <nav className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="text-2xl font-bold text-primary">
-              Philo-Finder
-            </Link>
-            <div className="flex items-center gap-6">
-              <Link href="/sobre-nosotros" className="text-foreground hover:text-primary transition-colors">
-                Acerca de Nosotros
-              </Link>
-              <Link
-                href="/linea-temporal"
-                className="text-foreground hover:text-primary transition-colors font-semibold text-primary"
-              >
-                Línea del Tiempo
-              </Link>
-              <Link href="/" className="text-foreground hover:text-primary transition-colors">
-                Inicio
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
+    <main className="min-h-screen bg-background text-foreground">
+      <SiteHeader activePage="timeline" />
+      <PageHero
+        eyebrow="Recorre la historia"
+        title="Línea del Tiempo Filosófica"
+        description="Explora a los grandes filósofos divididos en sus períodos históricos principales"
+      />
 
-      {/* Header Section */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-        <div className="space-y-4 mb-20 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-primary text-balance">Línea del Tiempo Filosófica</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-balance">
-            Explora a los grandes filósofos divididos en sus períodos históricos principales
-          </p>
-        </div>
+      {/* Categories */}
+      <section className="mx-auto w-full max-w-7xl space-y-16 px-4 py-10 sm:px-6 md:space-y-20 md:py-16 lg:px-8">
+        {/* Presocráticos */}
+        <CategorySection title="Filósofos Presocráticos" philosophers={presocraticos} />
 
-        {/* Categories */}
-        <div className="space-y-20">
-          {/* Presocráticos */}
-          <CategorySection title="Filósofos Presocráticos" philosophers={presocraticos} />
-
-          {/* Socráticos */}
-          <CategorySection title="Filósofos Socráticos" philosophers={socraticos} />
-        </div>
+        {/* Socráticos */}
+        <CategorySection title="Filósofos Socráticos" philosophers={socraticos} />
       </section>
 
-      {/* Footer */}
-      <footer className="bg-primary/10 border-t border-border mt-20 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
-          <p className="text-muted-foreground">Philo-Finder - Buscador de Filósofos y Pensamiento Clásico</p>
-          <p className="text-sm text-muted-foreground">
-            Recursos creados por estudiantes de la ESFM "Manuel Ascencio Villarroel"
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   )
 }
