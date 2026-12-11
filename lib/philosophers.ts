@@ -632,7 +632,7 @@ export interface AboutUs {
 
 export const aboutUsData: AboutUs = {
   organization:
-    "Somos un grupo de estudiantes del tercer año de formación de la especialidad de Cosmovisiones, Filosofías y Psicología de la Escuela Superior de Formación de Maestros 'Manuel Ascencio Villarroel'.",
+    "Somos un grupo de estudiantes del cuarto año de formación de la especialidad de Cosmovisiones, Filosofías y Psicología de la Escuela Superior de Formación de Maestros 'Manuel Ascencio Villarroel'.",
   mission:
     "Formarnos como docentes capaces de promover el análisis, la reflexión y la comprensión filosófica en los jóvenes, utilizando recursos pedagógicos accesibles y significativos que impulsen su desarrollo integral.",
   vision:
